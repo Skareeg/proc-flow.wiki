@@ -20,7 +20,7 @@ The fields of the root JSON object are as follows:
 {
     "name": "name-of-library",
     "author": "your-user-name",
-    "version": 1.0,
+    "version": 1,
     "dependencies": [
         "library1",
         "library2",
