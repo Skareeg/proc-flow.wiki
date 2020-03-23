@@ -1,4 +1,4 @@
-# Welcome to the ProcFlow wiki!
+# Welcome to the ProcFlow Wiki
 
 Several things will be placed here until a better system is in place.
 
