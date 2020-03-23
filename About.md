@@ -33,3 +33,7 @@ It may be later that slightly different goals are added, such as realtime engine
 ## Licensing
 
 I have chosen to utilize the MIT licence for this project to allow those that wish to directly integrate ProcFlow's procedural engine into their own apps. Utilizing a copy left license would undermine that to a great degree. If someone creates something on top of this and does not wish to contribute back to the project, that is there own wish.
+
+## Why Rust
+
+Rust is extremely fast (when done right, of course) and also promises memory gaurantees, even if they are annoying roadblocks sometimes. But even better than that, you get the speed of a near C, better than C++, program, along with a builtin package manager that ***greatly*** speeds up prototyping and is far easier than trying to write CMake scripts. I love CMake, but I hate the C and C++ build environment sometimes, and I wish to actually get something done.
