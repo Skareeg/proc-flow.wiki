@@ -1,0 +1,106 @@
+# Graphs
+
+## What is a Graph
+
+A graph, or nodegraph, is a collection of nodes that are connected together to compute zero or many outputs from zero or many inputs. These inputs and outputs can be any data type that Proc Flow supports, including image data, vertex data, and audio. The graph itself acts as a node template and can you can create instances of the graph in other graphs, in which they are then called nodes.
+
+### What is a Node
+
+A node is a instance of a graph. Please see the document on nodes.
+
+### What are Graph Versions
+
+Graphs are actually versioned, and you can create a new version of a graph that will be saved separately alongside the previous version. This allows you to make breaking changes to your nodes functionality that would otherwise cause other graphs using it to stop working. If you know that a change will break another graph, simply save as a new version to keep the old graphs working while allowing yourself to extend the functionality of the old graph. Then just instance the new graph version instead of the old one.
+
+## Modifying Graphs
+
+Be mindful when editing a graph that may be in use somewhere else as an instance in another graph.
+
+## How are Graph Structured
+
+Graphs are stored in a folder of their version, with a "node.json" file inside of it. This file describes some basic information about the graph including the name, the author, and the graph's latest version.
+
+### Versions of a Graph
+
+The numbered folders within a graph's folder are numbers representing the version of the graph inside the folder, and a new one is created whenever you save a nodegraph template as a new version.
+
+### How is "node.json" Structured
+
+Please ensure you understand the node basics before continuing. Each of the numbered folders inside a graph folder represents the entire graph for that version. Specifically, the "node.json" file holds the entirety of the graph, with all of the nodes and connections between them stored inside. Any other files within the folder are versioned via the foldername as well, and represent assets that the nodes within the graph can use, such as images or audio.
+
+The root json document holds information about the node as follows:
+
+```json
+{
+    "name": "node graph name",
+    "uuid": <uuid>,
+    "format": 1,
+    "inputs": [
+        ...
+    ],
+    "outputs": [
+        ...
+    ],
+    "nodes": [
+        ...
+    ],
+    "connections": [
+        ...
+    ]
+}
+```
+
+The name is the name of your graph, and can be whatever you like, though naming it the same as other nodes may confuse others when searching for it.
+
+The uuid is used to completely discern this node from another of the same name. They are randomly generated, and should not collide with any other. Note that you should absolutely *not* attempt to change this field unless you absolutely mean to. This identifier is how other nodes will refer to your node, along with it's name and the library and author it came from so that if a dependency is missing, you can know what it was.
+
+The format number determine what version of the graph format it uses. This is for future proofing so that extensions can be made to this format without bracking backwards compatibility, same as the library format. This number has no relation to the graphs actual versioning.
+
+Inputs to the node are of a certain type and can be used within the graph to manipulate to perform some actions or transform into one of the outputs. They also appear as inputs when the graph is instanced as a node in a different graph.
+
+Outputs from the node are so the node can be used in other graphs and within the ProcFlow library to be called by an external application.
+
+The nodes array stores all of the nodes that you're graph is using, specifically their graph uuids, graph names, authors, libraries they came from, and individual node properties. Any pure data elements may be stored as files alongside the "node.json" file so that the document does not become too large.
+
+The connections array stores all of the connections between the nodes.
+
+The inputs of the graph are as such:
+
+```json
+...
+    "inputs":[
+        {
+            "name": "name of input",
+            "uuid": <uuid>,
+            "type": "int"
+        },
+        {
+            "name": "name of other input",
+            "uuid": <uuid>,
+            "type": "float"
+        }
+    ]
+...
+```
+
+The outputs are much the same:
+
+```json
+...
+    "outputs":[
+        {
+            "name": "name of output",
+            "uuid": <uuid>,
+            "type": "string"
+        },
+        {
+            "name": "name of another ouput",
+            "uuid": <uuid>,
+            "type": "float",
+            "dimensions": 3
+        }
+    ]
+...
+```
+
+Each input and output has a name and uuid, as well as a type describing in a simple string what type of data is accepts or produces. Note the extra field, dimensions. If this field is present, the type is made into an array of those dimensions, so 1 for a list, 2 for an image, 3 for voxels, and so forth.
