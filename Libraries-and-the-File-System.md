@@ -4,7 +4,7 @@
 
 A library is, for all intents and purposes, the various nodegraphs that you can refer to in other nodegraphs. Libraries act very much like programming libraries, providing functionality that you would otherwise need to build yourself.
 
-A library has an Name, Version, and Author that are found in the root folder of the library the "lib.json" file.
+A library has an Name, Author, and Version that are found in the root folder of the library the "lib.json" file.
 
 ## Where are these Libraries
 
