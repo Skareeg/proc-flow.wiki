@@ -12,7 +12,7 @@ The user created libraries will typically go into your Documents/ProcFlow/Librar
 
 ## How is "lib.json" structured
 
-The file "lib.json" is a simple json object that holds the name of the library, what version of library structure the library takes, the author of the library, and the list of libraries that the current one depends on. When ProcFlow starts it looks for this file in every folder in the Documents/ProcFlow/Libraries path.
+The file "lib.json" is a simple json object that holds the name of the library, the author of the library, what version of library structure the library takes. When ProcFlow starts it looks for this file in every folder in the Documents/ProcFlow/Libraries path.
 
 The fields of the root JSON object are as follows:
 
@@ -20,17 +20,16 @@ The fields of the root JSON object are as follows:
 {
     "name": "name-of-library",
     "author": "your-user-name",
-    "version": 1,
-    "dependencies": [
-        "library1",
-        "library2",
-        "leave-as-empty-array-for-no-dependencies",
-    ]
+    "version": 1
 }
 ```
 
 ## Library NodeGraph Templates
 
 The nodegraph templates within a library are found in named folders recursively anywhere within the library's directory. ProcFlow will search for folders containing a "node.json" file. This directory represents the entire nodegraph template.
+
+## NodeGraph Dependencies
+
+You are currently responsible as a user to determine what dependencies to download. That being said, ProcFlow (both the client and the library) will warn you when a node attempt to summon a node that it cannot find.
 
 ## TODO
