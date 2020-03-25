@@ -26,14 +26,28 @@ The numbered folders within a graph's folder are numbers representing the versio
 
 ### How is "node.json" Structured
 
-Please ensure you understand the node basics before continuing. Each of the numbered folders inside a graph folder represents the entire graph for that version. Specifically, the "node.json" file holds the entirety of the graph, with all of the nodes and connections between them stored inside. Any other files within the folder are versioned via the foldername as well, and represent assets that the nodes within the graph can use, such as images or audio.
+Please ensure you understand the node basics before continuing. Each of the numbered folders inside a graph folder represents the entire graph for that version. Specifically, the "version.json" file holds the entirety of the graph, with all of the nodes and connections between them stored inside. Any other files within the folder are versioned via the foldername as well, and represent assets that the nodes within the graph can use, such as images or audio.
 
-The root json document holds information about the node as follows:
+The root json document above the numbered folders, the "graph.json" file, holds information about the graph as follows:
 
 ```json
 {
     "name": "node graph name",
     "uuid": <uuid>,
+    "format": 1
+}
+```
+
+The name is the name of your graph, and can be whatever you like, though naming it the same as other nodes may confuse others when searching for it.
+
+The uuid is used to completely discern this node from another of the same name. They are randomly generated, and should not collide with any other. Note that you should absolutely *not* attempt to change this field unless you absolutely mean to. This identifier is how other nodes will refer to your node, along with it's name and the library and author it came from so that if a dependency is missing, you can know what it was.
+
+The format number determine what version of the graph format it uses. This is for future proofing so that extensions can be made to this format without bracking backwards compatibility, same as the library format. This number has no relation to the graphs actual versioning.
+
+Within each of the numbered folders there exists a "version.json" files that describes information for that version of the graph:
+
+```json
+{
     "format": 1,
     "inputs": [
         ...
@@ -49,12 +63,6 @@ The root json document holds information about the node as follows:
     ]
 }
 ```
-
-The name is the name of your graph, and can be whatever you like, though naming it the same as other nodes may confuse others when searching for it.
-
-The uuid is used to completely discern this node from another of the same name. They are randomly generated, and should not collide with any other. Note that you should absolutely *not* attempt to change this field unless you absolutely mean to. This identifier is how other nodes will refer to your node, along with it's name and the library and author it came from so that if a dependency is missing, you can know what it was.
-
-The format number determine what version of the graph format it uses. This is for future proofing so that extensions can be made to this format without bracking backwards compatibility, same as the library format. This number has no relation to the graphs actual versioning.
 
 Inputs to the node are of a certain type and can be used within the graph to manipulate to perform some actions or transform into one of the outputs. They also appear as inputs when the graph is instanced as a node in a different graph.
 
@@ -72,12 +80,12 @@ The inputs of the graph are as such:
         {
             "name": "name of input",
             "uuid": <uuid>,
-            "type": "int"
+            "datatype": "int"
         },
         {
             "name": "name of other input",
             "uuid": <uuid>,
-            "type": "float"
+            "datatype": "float"
         }
     ]
 ...
@@ -91,12 +99,12 @@ The outputs are much the same:
         {
             "name": "name of output",
             "uuid": <uuid>,
-            "type": "string"
+            "datatype": "string"
         },
         {
             "name": "name of another ouput",
             "uuid": <uuid>,
-            "type": "float",
+            "datatype": "float",
             "dimensions": 3
         }
     ]
@@ -104,3 +112,23 @@ The outputs are much the same:
 ```
 
 Each input and output has a name and uuid, as well as a type describing in a simple string what type of data is accepts or produces. Note the extra field, dimensions. If this field is present, the type is made into an array of those dimensions, so 1 for a list, 2 for an image, 3 for voxels, and so forth.
+
+The nodes are stored as such:
+
+```json
+...
+    "nodes":[
+        {
+            "uuid": <uuid>,
+            "x": 32.0,
+            "y": 16.0,
+            "graph": {
+                "name": "name of graph of node",
+                "uuid": <uuid>,
+                "library": "library its from",
+                "version": 1
+            }
+        }
+    ]
+...
+```
