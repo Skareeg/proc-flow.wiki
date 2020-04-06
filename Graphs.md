@@ -49,7 +49,7 @@ Within each of the numbered folders there exists a "version.json" files that des
 ```json
 {
     "format": 1,
-    "recieves": [
+    "receives": [
         ...
     ],
     "sends": [
@@ -70,7 +70,7 @@ Within each of the numbered folders there exists a "version.json" files that des
 }
 ```
 
-Recieves are commands that are recieved on the node, if any. The node will then repond to these commands.
+Receives are commands that are recieved on the node, if any. The node will then repond to these commands.
 
 Sends are commands that are sent from one node to others.
 
@@ -82,11 +82,11 @@ The nodes array stores all of the nodes that you're graph is using, specifically
 
 The connections array stores all of the connections between the nodes.
 
-The recieves of the graph are as such:
+The receives of the graph are as such:
 
 ```json
 ...
-    "recieves": [
+    "receives": [
         {
             "name": "name of command",
             "uuid": <uuid>,
@@ -213,6 +213,26 @@ The connections between the nodes look as follows:
                 "pin": <uuid>,
                 "index": 0
             }
+        },
+        {
+            "output": {
+                "node": <uuid>,
+                "pin": <uuid>
+            },
+            "input": {
+                "node": <uuid>,
+                "value": "progress"
+            }
+        },
+        {
+            "send": {
+                "node": <uuid>,
+                "pin": <uuid>
+            },
+            "receive": {
+                "node": <uuid>,
+                "pin": <uuid>
+            }
         }
     ]
 ...
@@ -220,4 +240,12 @@ The connections between the nodes look as follows:
 
 Each object in the array represents a connection between an output of node to the input of another node within the graph.
 
-Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, an index will be specified for expandable pin connections.
+Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, an index will be specified for expandable pin connections. In other cases, no pin id will be specified, and instead the input is actually going to be a value of the actual node itself, like its progress or its name.
+
+### Difference between receives/sends and inputs/outputs
+
+Inputs are tied to outputs of nodes before it, in Request/Reply fashion, and the progress of the current node will not continue until the input is gathered. Receives actually cause some action to be performed that may not be IO based, and as such do not necessarily follow the Request/Reply pattern, but can instead fire and forget commands to a target node.
+
+When the node as a whole is executed, it will request the outputs of its graph, which are individual nodes that will request outputs from nodes within the graph that output to them.
+
+Alternatively, a start node will execute, or an individual node will be run by the user, which will execute based on which command was sent.
