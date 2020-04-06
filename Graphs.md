@@ -76,7 +76,7 @@ The inputs of the graph are as such:
 
 ```json
 ...
-    "inputs":[
+    "inputs": [
         {
             "name": "name of input",
             "uuid": <uuid>,
@@ -95,7 +95,7 @@ The outputs are much the same:
 
 ```json
 ...
-    "outputs":[
+    "outputs": [
         {
             "name": "name of output",
             "uuid": <uuid>,
@@ -117,7 +117,7 @@ The nodes are stored as such:
 
 ```json
 ...
-    "nodes":[
+    "nodes": [
         {
             "uuid": <uuid>,
             "x": 32.0,
@@ -132,3 +132,32 @@ The nodes are stored as such:
     ]
 ...
 ```
+
+The uuid is the id of this particular instance in the graph.
+
+The x and y fields are for the location in the graph itself, of course.
+
+The graph object describes the graph that this node is instancing, and includes the name of the graph, the uuid of the graph, the library that it is from, and the version that this node is using.
+
+The connections between the nodes look as follows:
+
+```json
+...
+    "connections": [
+        {
+            "output": {
+                "node": <uuid>,
+                "pin": <uuid>
+            },
+            "input": {
+                "node": <uuid>,
+                "pin": <uuid>
+            }
+        }
+    ]
+...
+```
+
+Each object in the array represents a connection between an output of node to the input of another node within the graph.
+
+Both the output and the input are designated by their node uuid and corresponding input or output uuid.
