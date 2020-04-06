@@ -49,6 +49,12 @@ Within each of the numbered folders there exists a "version.json" files that des
 ```json
 {
     "format": 1,
+    "recieves": [
+        ...
+    ],
+    "sends": [
+        ...
+    ],
     "inputs": [
         ...
     ],
@@ -64,6 +70,10 @@ Within each of the numbered folders there exists a "version.json" files that des
 }
 ```
 
+Recieves are commands that are recieved on the node, if any. The node will then repond to these commands.
+
+Sends are commands that are sent from one node to others.
+
 Inputs to the node are of a certain type and can be used within the graph to manipulate to perform some actions or transform into one of the outputs. They also appear as inputs when the graph is instanced as a node in a different graph.
 
 Outputs from the node are so the node can be used in other graphs and within the ProcFlow library to be called by an external application.
@@ -71,6 +81,44 @@ Outputs from the node are so the node can be used in other graphs and within the
 The nodes array stores all of the nodes that you're graph is using, specifically their graph uuids, graph names, authors, libraries they came from, and individual node properties. Any pure data elements may be stored as files alongside the "node.json" file so that the document does not become too large.
 
 The connections array stores all of the connections between the nodes.
+
+The recieves of the graph are as such:
+
+```json
+...
+    "recieves": [
+        {
+            "name": "name of command",
+            "uuid": <uuid>,
+            "datatype": "int"
+        },
+        {
+            "name": "name of other command",
+            "uuid": <uuid>,
+            "datatype": "float"
+        }
+    ]
+...
+```
+
+The sends of the graph are as such:
+
+```json
+...
+    "sends": [
+        {
+            "name": "name of command",
+            "uuid": <uuid>,
+            "datatype": "int"
+        },
+        {
+            "name": "name of other command",
+            "uuid": <uuid>,
+            "datatype": "float"
+        }
+    ]
+...
+```
 
 The inputs of the graph are as such:
 
@@ -105,13 +153,14 @@ The outputs are much the same:
             "name": "name of another ouput",
             "uuid": <uuid>,
             "datatype": "float",
-            "dimensions": 3
+            "dimensions": 3,
+            "expandable": true
         }
     ]
 ...
 ```
 
-Each input and output has a name and uuid, as well as a type describing in a simple string what type of data is accepts or produces. Note the extra field, dimensions. If this field is present, the type is made into an array of those dimensions, so 1 for a list, 2 for an image, 3 for voxels, and so forth.
+Each input and output has a name and uuid, as well as a type describing in a simple string what type of data is accepts or produces. Note the extra fields, dimensions and expandable. If the dimensions field is present, the type is made into an array of those dimensions, so 1 for a list, 2 for an image, 3 for voxels, and so forth. The expandable field is for node that can accept an arbitrary number of inputs or send an arbitrary number of outputs.
 
 The nodes are stored as such:
 
@@ -153,6 +202,17 @@ The connections between the nodes look as follows:
                 "node": <uuid>,
                 "pin": <uuid>
             }
+        },
+        {
+            "output": {
+                "node": <uuid>,
+                "pin": <uuid>
+            },
+            "input": {
+                "node": <uuid>,
+                "pin": <uuid>,
+                "index": 0
+            }
         }
     ]
 ...
@@ -160,4 +220,4 @@ The connections between the nodes look as follows:
 
 Each object in the array represents a connection between an output of node to the input of another node within the graph.
 
-Both the output and the input are designated by their node uuid and corresponding input or output uuid.
+Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, an index will be specified for expandable pin connections.
