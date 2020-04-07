@@ -238,7 +238,7 @@ The connections between the nodes look as follows:
 ...
 ```
 
-Each object in the array represents a connection between an output of node to the input of another node within the graph.
+Each object in the array represents a connection between an output of a node to the input of another node within the graph.
 
 Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, an index will be specified for expandable pin connections. In other cases, no pin id will be specified, and instead the input is actually going to be a value of the actual node itself, like its progress or its name.
 
