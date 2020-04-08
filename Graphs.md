@@ -171,6 +171,12 @@ The nodes are stored as such:
             "uuid": <uuid>,
             "x": 32.0,
             "y": 16.0,
+            "data": [
+                {
+                    "name": "nameofdata",
+                    "value": "relativefilename.data"
+                }
+            ]
             "graph": {
                 "name": "name of graph of node",
                 "uuid": <uuid>,
@@ -185,6 +191,8 @@ The nodes are stored as such:
 The uuid is the id of this particular instance in the graph.
 
 The x and y fields are for the location in the graph itself, of course.
+
+The data field is a collection of internal data files specific to that node. These are primarily used to either load in or otherwise repesent specific data types other than the standard string, number, or boolean types. They can be created by the user explicitly or can be created on the fly depending on the situation. Most of the time, different creation/editor nodes will store these and output their results. (e.g. A spline editor will have one of these.)
 
 The graph object describes the graph that this node is instancing, and includes the name of the graph, the uuid of the graph, the library that it is from, and the version that this node is using.
 
@@ -221,7 +229,7 @@ The connections between the nodes look as follows:
             },
             "input": {
                 "node": <uuid>,
-                "value": "progress"
+                "property": "progress"
             }
         },
         {
@@ -233,14 +241,24 @@ The connections between the nodes look as follows:
                 "node": <uuid>,
                 "pin": <uuid>
             }
-        }
+        },
+        {
+            "output": {
+                "value": "random constant string"
+            },
+            "input": {
+                "node": <uuid>,
+                "pin": <uuid>,
+                "index": 1
+            }
+        },
     ]
 ...
 ```
 
 Each object in the array represents a connection between an output of a node to the input of another node within the graph.
 
-Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, an index will be specified for expandable pin connections. In other cases, no pin id will be specified, and instead the input is actually going to be a value of the actual node itself, like its progress or its name.
+Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, an index will be specified for expandable pin connections. In other cases, no pin id will be specified, and instead the input is actually going to be a property of the actual node itself, like its progress or its name. Other cases may see an output be a value of text, numbers, or even a true or false, for those node inputs who are marked as "valueable", meaning that the user can directly input a value in the graph editor.
 
 ### Difference between receives/sends and inputs/outputs
 
