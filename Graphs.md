@@ -171,6 +171,17 @@ The nodes are stored as such:
             "uuid": <uuid>,
             "x": 32.0,
             "y": 16.0,
+            "graph": {
+                "name": "name of graph of node",
+                "uuid": <uuid>,
+                "library": "library its from",
+                "version": 1
+            }
+        },
+        {
+            "uuid": <uuid>,
+            "x": 16.0,
+            "y": 16.0,
             "data": [
                 {
                     "name": "nameofdata",
@@ -192,7 +203,7 @@ The uuid is the id of this particular instance in the graph.
 
 The x and y fields are for the location in the graph itself, of course.
 
-The data field is a collection of internal data files specific to that node. These are primarily used to either load in or otherwise repesent specific data types other than the standard string, number, or boolean types. They can be created by the user explicitly or can be created on the fly depending on the situation. Most of the time, different creation/editor nodes will store these and output their results. (e.g. A spline editor will have one of these.)
+The data field, if present, is a collection of internal data properties specific to that node. These are primarily used to either load in or otherwise repesent specific data types other than the standard string, number, or boolean types, although than can hold those types if they wish. Many times, they are used to hold matrix data, large arrays, or point to a file or files that reside somewhere relative to the graph or a specific file location, which is not generally recommended unless they are large in size. They can be created by the user explicitly or can be created on the fly depending on the situation. Most of the time, different creation/editor nodes will store these and output their results. (e.g. A spline editor will have one of these.)
 
 The graph object describes the graph that this node is instancing, and includes the name of the graph, the uuid of the graph, the library that it is from, and the version that this node is using.
 
