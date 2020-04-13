@@ -160,7 +160,7 @@ The outputs are much the same:
 ...
 ```
 
-Each input and output has a name and uuid, as well as a type describing in a simple string what type of data is accepts or produces. Note the extra fields, dimensions and expandable. If the dimensions field is present, the type is made into an array of those dimensions, so 1 for a list, 2 for an image, 3 for voxels, and so forth. The expandable field is for node that can accept an arbitrary number of inputs or send an arbitrary number of outputs.
+Each input and output has a name and uuid, as well as a type describing in a simple string what type of data is accepts or produces. Note the extra fields, dimensions and expandable. If the dimensions field is present, the type is made into an array of those dimensions, so 1 for a list, 2 for an image, 3 for voxels, and so forth. The expandable field is for node that can accept an arbitrary number of output links to a single input. The graph editor will not allow you to hook multiple values into a single input unless the expandable field is set to true.
 
 The nodes are stored as such:
 
@@ -229,8 +229,7 @@ The connections between the nodes look as follows:
             },
             "input": {
                 "node": <uuid>,
-                "pin": <uuid>,
-                "index": 0
+                "pin": <uuid>
             }
         },
         {
@@ -259,8 +258,7 @@ The connections between the nodes look as follows:
             },
             "input": {
                 "node": <uuid>,
-                "pin": <uuid>,
-                "index": 1
+                "pin": <uuid>
             }
         },
     ]
@@ -269,7 +267,7 @@ The connections between the nodes look as follows:
 
 Each object in the array represents a connection between an output of a node to the input of another node within the graph.
 
-Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, an index will be specified for expandable pin connections. In other cases, no pin id will be specified, and instead the input is actually going to be a property of the actual node itself, like its progress or its name. Other cases may see an output be a value of text, numbers, or even a true or false, for those node inputs who are marked as "valueable", meaning that the user can directly input a value in the graph editor.
+Both the output and the input are designated by their node uuid and corresponding input or output uuid. In some cases, many outputs will link to a single input, allowing for multiple value inputs. In other cases, no pin id will be specified, and instead the input is actually going to be a property of the actual node itself, like its progress or its name. Other cases may see an output be a value of text, numbers, or even a true or false, for those node inputs who are marked as "valueable", meaning that the user can directly input a value in the graph editor.
 
 ### Difference between receives/sends and inputs/outputs
 
